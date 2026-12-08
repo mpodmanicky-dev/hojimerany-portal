@@ -7,7 +7,12 @@ import Mesitran from "@/components/products/mesitran";
 import Aqvidine from "@/components/products/aqvidine";
 import ProductQuickJump from "@/components/products/ProductQuickJump";
 import { DETAILED_PRODUCTS } from "@/constants/products";
-import { generateMedicalWebPageSchema, generateMedicalDeviceSchema } from "@/lib/seo";
+import { SITE_CONFIG } from "@/constants/site";
+import {
+  generateBreadcrumbSchema,
+  generateMedicalDeviceSchema,
+  generateMedicalWebPageSchema,
+} from "@/lib/seo";
 import { IconCheck, IconShield, IconSparkles, IconClock, IconAlertTriangle } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
@@ -174,9 +179,15 @@ export default function ProduktyPage() {
 
   const productSchemas = [aqvitoxSchema, mesitranSchema, aqvidineSchema];
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Domov", url: SITE_CONFIG.url },
+    { name: "Certifikované produkty na hojenie rán", url: `${SITE_CONFIG.url}/produkty` },
+  ]);
+
   return (
     <div className="min-h-screen bg-background py-8 sm:py-12 px-4 sm:px-6 md:px-12">
       <JsonLd data={webPageSchema} />
+      <JsonLd data={breadcrumbSchema} />
       {productSchemas.map((schema, idx) => (
         <JsonLd key={idx} data={schema} />
       ))}

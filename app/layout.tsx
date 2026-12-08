@@ -5,9 +5,50 @@ import Header from "@/components/ui/Header";
 import Footer from "@/components/ui/Footer";
 import CookieBanner from "@/components/ui/CookieBanner";
 
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_CONFIG } from "@/constants/site";
+import { generateOrganizationSchema, generateWebSiteSchema } from "@/lib/seo";
+
 export const metadata: Metadata = {
-  title: "Hojímerany.sk - webový portál pre liečbu akútnych a chronických rán",
-  description: "Portál pre širokú verejnosť a odborníkov hľadajúcich vhodné alternatívy pre hojenie rán",
+  metadataBase: new URL(SITE_CONFIG.url),
+  title: {
+    default: SITE_CONFIG.title,
+    template: "%s",
+  },
+  description: SITE_CONFIG.description,
+  openGraph: {
+    type: "website",
+    locale: "sk_SK",
+    url: SITE_CONFIG.url,
+    siteName: SITE_CONFIG.name,
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
+    images: [
+      {
+        url: `${SITE_CONFIG.url}/images/hero-wound-care.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "Hojímerany.sk - moderné vlhké hojenie rán",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
+    images: [`${SITE_CONFIG.url}/images/hero-wound-care.jpg`],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export default function RootLayout({
@@ -47,6 +88,8 @@ export default function RootLayout({
         </Script>
       </head>
       <body className="antialiased flex flex-col min-h-screen">
+        <JsonLd data={generateOrganizationSchema()} />
+        <JsonLd data={generateWebSiteSchema()} />
         <Header />
           {children}
         <Footer />

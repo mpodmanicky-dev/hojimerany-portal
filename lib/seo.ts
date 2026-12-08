@@ -1,3 +1,5 @@
+import { SITE_CONFIG } from "@/constants/site";
+
 export interface BreadcrumbItem {
   name: string;
   url: string;
@@ -13,8 +15,109 @@ export interface HowToStepItem {
   text: string;
 }
 
+export interface ItemListEntry {
+  name: string;
+  url: string;
+  description?: string;
+}
+
 /**
- * Generuje Schema.org MedicalWebPage JSON-LD
+ * Generuje Schema.org Organization / MedicalOrganization pre E-E-A-T a Agentic Search entity graph
+ */
+export function generateOrganizationSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "MedicalOrganization",
+    "@id": `${SITE_CONFIG.url}/#organization`,
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.url,
+    description: SITE_CONFIG.description,
+    areaServed: {
+      "@type": "Country",
+      name: "Slovakia",
+    },
+    parentOrganization: {
+      "@type": "Organization",
+      name: SITE_CONFIG.distributor.name,
+      url: SITE_CONFIG.distributor.web,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Bajkalská 5/C",
+        postalCode: "831 04",
+        addressLocality: "Bratislava",
+        addressCountry: "SK",
+      },
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "pharmacovigilance",
+      email: SITE_CONFIG.pharmacovigilance.email,
+      telephone: SITE_CONFIG.pharmacovigilance.phone,
+      availableLanguage: ["sk", "cs"],
+    },
+  };
+}
+
+/**
+ * Generuje Schema.org WebSite pre rozpoznanie portálu a jazyka v Google Search / AI Mode
+ */
+export function generateWebSiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_CONFIG.url}/#website`,
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.url,
+    inLanguage: "sk-SK",
+    description: SITE_CONFIG.description,
+    publisher: {
+      "@id": `${SITE_CONFIG.url}/#organization`,
+    },
+  };
+}
+
+/**
+ * Generuje Schema.org BreadcrumbList pre vnútorné stránky a long-tail huby
+ */
+export function generateBreadcrumbSchema(items: BreadcrumbItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+/**
+ * Generuje Schema.org ItemList pre prehľadové huby (AI Mode query fan-out mapovanie)
+ */
+export function generateItemListSchema(options: {
+  name: string;
+  description: string;
+  items: ItemListEntry[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: options.name,
+    description: options.description,
+    numberOfItems: options.items.length,
+    itemListElement: options.items.map((entry, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: entry.name,
+      url: entry.url,
+      ...(entry.description ? { description: entry.description } : {}),
+    })),
+  };
+}
+
+/**
+ * Generuje Schema.org MedicalWebPage JSON-LD vrátane freshness & E-E-A-T signálov
  */
 export function generateMedicalWebPageSchema(options: {
   title: string;
@@ -22,34 +125,65 @@ export function generateMedicalWebPageSchema(options: {
   url: string;
   datePublished?: string;
   dateModified?: string;
+  about?: string[];
+  mentions?: { name: string; url?: string }[];
+  speakableSelectors?: string[];
 }) {
-  return {
+  const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
     name: options.title,
+    headline: options.title,
     description: options.description,
     url: options.url,
-    inLanguage: "sk",
-    publisher: {
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": options.url,
+    },
+    inLanguage: "sk-SK",
+    datePublished: options.datePublished || "2026-03-10",
+    dateModified: options.dateModified || "2026-12-08",
+    lastReviewed: options.dateModified || "2026-12-08",
+    reviewedBy: {
       "@type": "Organization",
-      name: "Hojímerany.sk",
-      url: "https://hojimerany.sk",
+      name: SITE_CONFIG.distributor.name,
+      url: SITE_CONFIG.distributor.web,
+    },
+    publisher: {
+      "@id": `${SITE_CONFIG.url}/#organization`,
     },
     medicalAudience: {
       "@type": "MedicalAudience",
-      audienceType: "Pacienti, rodinní opatrovatelia a laická verejnosť",
+      audienceType: "Pacienti, rodinní opatrovatelia a zdravotnícki pracovníci v SR",
     },
-    aspect: [
+    aspect: options.about || [
       "Prvá pomoc pri popáleninách a odreninách",
       "Princíp moderného vlhkého hojenia",
       "Správna dezinfekcia bez poškodenia epitelu",
-      "Starostlivosť o pooperačné rany a jazvy",
+      "Starostlivosť o pooperačné rany, dekubity a jazvy",
     ],
   };
+
+  if (options.mentions && options.mentions.length > 0) {
+    schema.mentions = options.mentions.map((m) => ({
+      "@type": "MedicalDevice",
+      name: m.name,
+      ...(m.url ? { url: m.url } : {}),
+    }));
+  }
+
+  if (options.speakableSelectors && options.speakableSelectors.length > 0) {
+    schema.speakable = {
+      "@type": "SpeakableSpecification",
+      cssSelector: options.speakableSelectors,
+    };
+  }
+
+  return schema;
 }
 
 /**
- * Generuje Schema.org FAQPage pre long-tail vyhľadávania (Google Rich Snippets)
+ * Generuje Schema.org FAQPage pre long-tail vyhľadávania a AEO / AI Overviews
  */
 export function generateFaqSchema(faqs: FaqItem[]) {
   return {
@@ -106,7 +240,7 @@ export interface ProductReviewItem {
 }
 
 /**
- * Generuje Schema.org Product / MedicalDevice pre Google Rich Snippets (hviezdičky, ceny, recenzie, sklad)
+ * Generuje Schema.org Product / MedicalDevice pre Google Rich Snippets a Agentic Search
  */
 export function generateMedicalDeviceSchema(options: {
   name: string;
@@ -133,7 +267,7 @@ export function generateMedicalDeviceSchema(options: {
 }) {
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": ["Product", "MedicalDevice"],
     name: options.name,
     description: options.description,
     brand: {
@@ -160,7 +294,6 @@ export function generateMedicalDeviceSchema(options: {
     schema.mpn = options.mpn;
   }
 
-  // AggregateOffer s konkrétnymi ponukami lekární
   if (options.lowPrice) {
     schema.offers = {
       "@type": "AggregateOffer",
@@ -189,7 +322,6 @@ export function generateMedicalDeviceSchema(options: {
     };
   }
 
-  // AggregateRating (hviezdičky vo vyhľadávaní)
   if (options.aggregateRating) {
     schema.aggregateRating = {
       "@type": "AggregateRating",
@@ -200,7 +332,6 @@ export function generateMedicalDeviceSchema(options: {
     };
   }
 
-  // Recenzie
   if (options.reviews && options.reviews.length > 0) {
     schema.review = options.reviews.map((rev) => ({
       "@type": "Review",
@@ -221,4 +352,3 @@ export function generateMedicalDeviceSchema(options: {
 
   return schema;
 }
-

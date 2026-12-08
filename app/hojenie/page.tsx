@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import HojenieContent from "@/components/hojenie/HojenieContent";
 import JsonLd from "@/components/seo/JsonLd";
 import { HEALING_TOPICS, LONG_TAIL_FAQS } from "@/constants/healingGuide";
-import { generateMedicalWebPageSchema, generateFaqSchema, generateHowToSchema } from "@/lib/seo";
+import { SITE_CONFIG } from "@/constants/site";
+import {
+  generateBreadcrumbSchema,
+  generateFaqSchema,
+  generateHowToSchema,
+  generateMedicalWebPageSchema,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Edukácia a postupy moderného hojenia rán | Hojímerany.sk",
@@ -21,7 +27,7 @@ export const metadata: Metadata = {
     "jódové krytie Aqvidine",
   ],
   alternates: {
-    canonical: "https://hojimerany.sk/hojenie",
+    canonical: `${SITE_CONFIG.url}/hojenie`,
   },
 };
 
@@ -30,8 +36,13 @@ export default function HojeniePage() {
     title: "Centrum modernej starostlivosti o rany, popáleniny a jazvy",
     description:
       "Edukačné klastre a presné postupy liečby popálenín, plošných odrenín, pooperačných jaziev a chronických defektov podľa medicínskych štandardov.",
-    url: "https://hojimerany.sk/hojenie",
+    url: `${SITE_CONFIG.url}/hojenie`,
   });
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Domov", url: SITE_CONFIG.url },
+    { name: "Edukácia a postupy hojenia rán", url: `${SITE_CONFIG.url}/hojenie` },
+  ]);
 
   const faqSchema = generateFaqSchema(LONG_TAIL_FAQS);
 
@@ -49,6 +60,7 @@ export default function HojeniePage() {
   return (
     <div className="min-h-screen bg-background py-8 sm:py-12 px-4 sm:px-6 md:px-12">
       <JsonLd data={webPageSchema} />
+      <JsonLd data={breadcrumbSchema} />
       <JsonLd data={faqSchema} />
       {howToSchemas.map((schema, idx) => (
         <JsonLd key={idx} data={schema} />

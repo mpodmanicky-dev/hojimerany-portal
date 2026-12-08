@@ -1,12 +1,13 @@
 import { MetadataRoute } from "next";
+import { SITE_CONFIG } from "@/constants/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://hojimerany.sk";
-  const lastModified = new Date();
+  const baseUrl = SITE_CONFIG.url;
+  const lastModified = new Date("2026-12-08");
 
   return [
     {
-      url: `${baseUrl}`,
+      url: baseUrl,
       lastModified,
       changeFrequency: "weekly",
       priority: 1.0,
@@ -27,8 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/produkty`,
       lastModified,
       changeFrequency: "weekly",
-      priority: 0.8,
+      priority: 0.85,
     },
   ];
 }
-

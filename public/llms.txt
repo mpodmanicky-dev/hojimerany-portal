@@ -1,0 +1,21 @@
+# Hojímerany.sk
+
+> Webový portál pre liečbu akútnych a chronických rán, popálenín, odrenín a jaziev v SR.
+> Výhradný distribútor a držiteľ registrácie v SR: LERAM Pharmaceuticals SK s. r. o., Bajkalská 5/C, 831 04 Bratislava (https://leram-pharma.sk).
+> Regulačný rámec: Zákon č. 362/2011 Z. z., Nariadenie EP a Rady (EÚ) 2017/745 (MDR), Zákon č. 147/2001 Z. z. o reklame.
+
+## Verejné stránky portálu
+- [Domovská stránka a rýchly poradca](https://hojimerany.sk/): Prehľad portálu, interaktívny klinický rozhodovací strom (Triage) a produkty.
+- [Sprievodca ošetrením rán](https://hojimerany.sk/sprievodca): Interaktívny rozhodovací strom podľa typu rany a varovných príznakov.
+- [Katalóg certifikovaných produktov](https://hojimerany.sk/produkty): Zloženie, mechanizmus účinku, indikácie, kontraindikácie, SPC/PIL súhrny a lekárenská dostupnosť.
+- [Edukácia a postupy hojenia rán](https://hojimerany.sk/hojenie): Prehľad postupov pre popáleniny, odreniny, pooperačné jazvy, chronické rany a FAQ.
+
+## Registrované zdravotnícke pomôcky (MDR trieda IIb)
+- **Aqvitox-D roztok** (`ŠÚKL: P 99452`, `ADC: 8594165330018`, `CE 2265`): Elektrochemicky aktivovaný superoxidovaný roztok na báze kyseliny chlórnej (HClO, pH 6,8–7,4) na bezbolestné čistenie rán a narušenie biofilmu. URL: https://hojimerany.sk/produkty#aqvitox
+- **L-Mesitran Soft gél** (`ŠÚKL: P 86241`, `ADC: 8717545280017`, `CE 0344`): Hydroaktívny gél so 40 % medicínskym medom, lanolínom a vitamínmi C a E (pH 3,0–4,5). URL: https://hojimerany.sk/produkty#mesitran
+- **L-Mesitran Ointment masť** (`ŠÚKL: P 86242`, `ADC: 8717545280055`, `CE 0344`): Masť so 48 % medicínskym medom, lanolínom a oxidom zinočnatým na autolytický debridement chronických a povlakových rán. URL: https://hojimerany.sk/produkty#l-mesitran-ointment
+- **Aqvidine jódové krytie** (`ŠÚKL: P 99453`, `ADC: 8594165330025`, `CE 2265`): Sterilné neadherentné viskózové krytie s 10 % povidón-jódom (1 % voľný jód). URL: https://hojimerany.sk/produkty#aqvidine
+
+## Farmakovigilancia a právne upozornenie
+- Portál má informatívny a edukatívny charakter a nenahrádza odborné lekárske ošetrenie.
+- Hlásenie nežiaducich účinkov / nehôd zdravotníckych pomôcok: farmakovigilance@leram-pharma.cz, +420 734 427 756, ŠÚKL (https://www.sukl.sk/hlásenie-nežiaducich-účinkov).

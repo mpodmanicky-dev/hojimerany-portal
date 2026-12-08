@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Triage from "@/components/Triage";
 import JsonLd from "@/components/seo/JsonLd";
-import { generateMedicalWebPageSchema, generateHowToSchema } from "@/lib/seo";
+import { SITE_CONFIG } from "@/constants/site";
+import {
+  generateBreadcrumbSchema,
+  generateHowToSchema,
+  generateMedicalWebPageSchema,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Sprievodca ošetrením rán a popálenín | Hojímerany.sk",
@@ -48,9 +53,15 @@ export default function SprievodcaPage() {
     ],
   });
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Domov", url: SITE_CONFIG.url },
+    { name: "Sprievodca ošetrením rán", url: `${SITE_CONFIG.url}/sprievodca` },
+  ]);
+
   return (
     <div className="min-h-screen bg-background py-10 px-4 sm:px-6 md:px-12">
       <JsonLd data={webPageSchema} />
+      <JsonLd data={breadcrumbSchema} />
       <JsonLd data={howToSchema} />
 
       <div className="max-w-4xl mx-auto flex flex-col gap-8">

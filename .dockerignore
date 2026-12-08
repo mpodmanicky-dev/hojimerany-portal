@@ -1,5 +1,7 @@
 node_modules
 .next
+storybook-static
+.storybook
 .git
 .env*.local
 npm-debug.log*
